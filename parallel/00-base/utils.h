@@ -19,7 +19,6 @@
 #include <cstdio>
 #include <cstdlib>
 #include <random>
-#include <chrono>
 
 #define N 			10
 #define DISPLAY		50

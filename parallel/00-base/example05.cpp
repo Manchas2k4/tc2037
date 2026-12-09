@@ -23,9 +23,6 @@
 #include <ctime>
 #include "utils.h"
 
-using namespace std;
-using namespace std::chrono;
-
 #define INTERVAL 		 10000//1e4
 #define NUMBER_OF_POINTS (INTERVAL * INTERVAL) // 1e8
 
