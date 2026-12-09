@@ -101,7 +101,7 @@ int main(int argc, char* argv[]) {
     for (int j = 0; j < N; j++) {
         start = std::chrono::steady_clock::now();
 
-        result = integration(RECTS, 0, dx, sin);
+        result = integration(RECTS, 0, dx, std::sin);
 
         end = std::chrono::steady_clock::now();
         timeElapsed += std::chrono::duration<double, std::milli>(end - start).count();

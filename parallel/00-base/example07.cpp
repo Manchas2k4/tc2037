@@ -1,17 +1,17 @@
-// =================================================================
-//
-// File: example07.cpp
-// Author: Pedro Perez
-// Description: This file implements the merge sort algorithm. The
-//				time this implementation takes will be used as the
-//				basis to calculate the improvement obtained with
-//				parallel technologies.
-//
-// Copyright (c) 2024 by Tecnologico de Monterrey.
-// All Rights Reserved. May be reproduced for any non-commercial
-// purpose.
-//
-// =================================================================
+/**
+ * @file example07.cpp
+ * @author Pedro Perez
+ * @brief Sequential Merge Sort implementation serving as a performance baseline for parallel speedup comparisons.
+ *
+ * @details Implements the divide-and-conquer Merge Sort algorithm (`O(n log n)` time complexity,
+ *          `O(n)` auxiliary space) on a single thread. Its measured execution time provides the
+ *          reference baseline ($T_1$) used to evaluate speedup and efficiency against parallel
+ *          implementations (e.g., `std::thread`, OpenMP, or Intel TBB).
+ *          Compilation command: `g++ -std=c++11 -o app example07.cpp`
+ *
+ * @copyright Copyright (c) 2024 by Tecnologico de Monterrey.
+ *            All Rights Reserved. May be reproduced for any non-commercial purpose.
+ */
 
 #include <iostream>
 #include <iomanip>

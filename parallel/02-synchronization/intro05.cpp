@@ -33,11 +33,11 @@ const int MAX_THREADS = 4;
  */
 class Barrier {
 private:
-    std::mutex mtx_;               ///< Protects internal arrival count and generation phase.
-    std::condition_variable cv_;   ///< Signals waiting threads when the current phase completes.
-    int threshold_;                ///< Number of threads required to trip the barrier.
-    int count_;                    ///< Current number of threads waiting in the active phase.
-    int generation_;               ///< Phase counter distinguishing consecutive barrier cycles.
+    std::mutex mtx;               ///< Protects internal arrival count and generation phase.
+    std::condition_variable cv;   ///< Signals waiting threads when the current phase completes.
+    int threshold;                ///< Number of threads required to trip the barrier.
+    int count;                    ///< Current number of threads waiting in the active phase.
+    int generation;               ///< Phase counter distinguishing consecutive barrier cycles.
 
 public:
     /**
@@ -45,28 +45,28 @@ public:
      * @param num_threads Total number of threads that must arrive at each phase.
      */
     explicit Barrier(int num_threads)
-        : threshold_(num_threads), count_(0), generation_(0) {}
+        : threshold(num_threads), count(0), generation(0) {}
 
     /**
-     * @brief Blocks the calling thread until all `threshold_` threads have reached this point.
+     * @brief Blocks the calling thread until all `threshold` threads have reached this point.
      *
-     * Captures the active `generation_` prior to waiting so that fast threads entering a
+     * Captures the active `generation` prior to waiting so that fast threads entering a
      * subsequent barrier phase cannot interfere with threads still waking up from the current phase.
-     * The final thread to arrive resets `count_`, advances `generation_`, unlocks `mtx_`, and
-     * notifies all waiting threads via `cv_.notify_all()`.
+     * The final thread to arrive resets `count`, advances `generation`, unlocks `mtx`, and
+     * notifies all waiting threads via `cv.notify_all()`.
      */
     void arrive_and_wait() {
-        std::unique_lock<std::mutex> lock(mtx_);
-        int gen = generation_;
-        count_++;
+        std::unique_lock<std::mutex> lock(mtx);
+        int gen = generation;
+        count++;
 
-        if (count_ == threshold_) {
-            count_ = 0;
-            generation_++;
+        if (count == threshold) {
+            count = 0;
+            generation++;
             lock.unlock();
-            cv_.notify_all();
+            cv.notify_all();
         } else {
-            cv_.wait(lock, [this, gen] { return gen != generation_; });
+            cv.wait(lock, [this, gen] { return gen != generation; });
         }
     }
 };
@@ -100,7 +100,7 @@ void task(int id) {
 
     {
         std::lock_guard<std::mutex> lock(display);
-        std::cout << "id=" << id << " before the barrier.\n"
+        std::cout << "id = " << id << " before the barrier.\n"
                   << "Thread " << id << " going to sleep for " << sleep << " seconds\n\n";
     }
 
@@ -110,7 +110,7 @@ void task(int id) {
 
     {
         std::lock_guard<std::mutex> lock(display);
-        std::cout << "id=" << id << " after the barrier.\n";
+        std::cout << "id = " << id << " after the barrier.\n";
     }
 }
 

@@ -47,10 +47,8 @@ const int COLS = 30000;
  * @note Time complexity is O(RENS * COLS) and auxiliary space complexity is O(1).
  */
 void matrix_vector(const int *m, const int *b, int *c) {
-    int acum;
-
     for (int i = 0; i < RENS; i++) {
-        acum = 0;
+        int acum = 0;
         for (int j = 0; j < COLS; j++) {
             acum += (m[(i * COLS) + j] * b[j]);
         }
