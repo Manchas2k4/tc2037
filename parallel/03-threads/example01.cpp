@@ -16,13 +16,13 @@
 #include <iomanip>
 #include <chrono>
 #include <thread>
-#include <vector>
+#include <cstddef>
 #include "utils.h"
 
 /**
- * @brief Number of elements in each dynamically allocated integer vector (`1e9`, ~4 GB per array).
+ * @brief Number of elements in each host and device buffer (`1e8`, stored as `size_t` to prevent 32-bit integer overflow in byte-size calculations).
  */
-const int SIZE = 1000000000; // 1e9
+const std::size_t SIZE = 100000000ULL; // 1e8
 
 /**
  * @brief Number of worker threads queried from hardware concurrency at startup (falls back to 4 if unavailable).
