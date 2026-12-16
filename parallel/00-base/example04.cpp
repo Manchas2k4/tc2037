@@ -19,12 +19,9 @@
 #include "utils.h"
 
 /**
- * @brief Number of elements in the dynamically allocated integer array (`1e9`).
- *
- * @note Allocating an `int` array of `SIZE` elements (assuming 32-bit `int`) requires
- *       approximately `4 GB` of contiguous virtual/physical RAM.
+ * @brief Number of elements in each host and device buffer (`1e8`, stored as `size_t` to prevent 32-bit integer overflow in byte-size calculations).
  */
-const int SIZE = 1000000000; // 1e9
+const std::size_t SIZE = 100000000ULL; // 1e8
 
 /**
  * @brief Finds the minimum integer value in an array via linear scan.

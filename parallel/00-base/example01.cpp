@@ -18,12 +18,9 @@
 #include "utils.h"
 
 /**
- * @brief Number of elements in each dynamically allocated integer array (`1e9`).
- *
- * @note Allocating three `int` arrays of `SIZE` elements (assuming 32-bit `int`) requires
- *       approximately `3 * 4 GB = 12 GB` of contiguous virtual/physical RAM.
+ * @brief Number of elements in each host and device buffer (`1e8`, stored as `size_t` to prevent 32-bit integer overflow in byte-size calculations).
  */
-const int SIZE = 1000000000; // 1e9
+const std::size_t SIZE = 100000000ULL; // 1e8
 
 /**
  * @brief Performs sequential element-wise addition of two integer arrays (`c[i] = a[i] + b[i]`).

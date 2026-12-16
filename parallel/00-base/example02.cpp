@@ -19,12 +19,9 @@
 #include "utils.h"
 
 /**
- * @brief Number of elements in the dynamically allocated integer arrays (`1e9`).
- *
- * @note Allocating two `int` arrays of `SIZE` elements (assuming 32-bit `int`) requires
- *       approximately `2 * 4 GB = 8 GB` of contiguous virtual/physical RAM.
+ * @brief Number of elements in each host and device buffer (`1e8`, stored as `size_t` to prevent 32-bit integer overflow in byte-size calculations).
  */
-const int SIZE = 1000000000; //1e9
+const std::size_t SIZE = 100000000ULL; // 1e8
 
 /**
  * @brief Replaces every occurrence of value `x` with `y` in an integer array in-place.

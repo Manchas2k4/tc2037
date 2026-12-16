@@ -19,11 +19,26 @@
 #include <thread>
 #include "utils.h"
 
+/**
+ * @brief Number of rows in the flattened matrix `m` and length of output vector `c`.
+ */
 const int RENS = 30000;
+
+/**
+ * @brief Number of columns in the flattened matrix `m` and length of input vector `b`.
+ *
+ * @note A dense `RENS x COLS` (`30,000 x 30,000 = 900,000,000`) matrix of 32-bit `int`
+ *       elements requires approximately `3.6 GB` of contiguous heap memory.
+ */
 const int COLS = 30000;
+
+/**
+ * @brief Number of worker threads queried from hardware concurrency at startup (falls back to 4 if unavailable).
+ */
 const int THREADS = (std::thread::hardware_concurrency() > 0)
                         ? static_cast<int>(std::thread::hardware_concurrency())
                         : 4;
+
 
 void matrix_vector(int start, int end, int *m, int *b, int *c) {
     for (int i = start; i < end; i++) {
